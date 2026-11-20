@@ -9,6 +9,17 @@
         SetEnv.TERM = "xterm";
       };
 
+      "koyeb-bastion" = {
+        HostName = "ssh-bastion";
+        User = "leonardo";
+        ProxyCommand = "gcloud compute start-iap-tunnel ssh-bastion %p --listen-on-stdin --project prod-d1337e0f --zone europe-west1-b --verbosity=error";
+        ServerAliveInterval = 30;
+      };
+
+      "*.infra.prod.koyeb.com *.infra.staging.koyeb.com mirror01.koyeb.com" = {
+        ProxyJump = "koyeb-bastion";
+      };
+
       "github.com" = {
         ControlMaster = lib.mkForce "auto";
         ControlPersist = lib.mkForce "1800";
