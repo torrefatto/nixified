@@ -154,6 +154,8 @@ in
     fluxcd
     vault
     inputs.loki.packages.${pkgs.stdenv.hostPlatform.system}.logcli
+    # utils
+    imagemagick
   ];
 
   home.sessionPath = [
